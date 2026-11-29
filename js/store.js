@@ -1,5 +1,5 @@
 /*
- * store.js: the pure task logic for Checkmate.
+ * store.js: the pure task logic for Checklist.
  *
  * Every function takes plain data and returns new data; nothing here touches
  * the DOM or localStorage. That keeps the rules easy to test (see tests/).

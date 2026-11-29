@@ -40,7 +40,7 @@
       S.createTask("Double-click this text to rename it", { priority: "medium", now: now - 1 }),
       S.createTask("Hover and press the bin to delete (you can undo)", { priority: "low", due: day(1), now: now - 2 }),
       S.createTask("Press / anywhere to add a new task", { now: now - 3 }),
-      S.createTask("Open Checkmate", { now: now - 4 }),
+      S.createTask("Open Checklist", { now: now - 4 }),
     ];
     return S.toggleTask(list, list[4].id, now);
   }

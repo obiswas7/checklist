@@ -1,14 +1,14 @@
-# Checkmate ✓
+# Checklist ✓
 
 **A calm, fast checklist that lives in your browser. No sign-up, no install.**
 
-![Checkmate screenshot](docs/screenshot.png)
+![Checklist screenshot](docs/screenshot.png)
 
 ## Why
 
 Writing down a task should take two seconds. Most to-do apps want an account,
 a workspace, or an install first, so my tasks ended up scattered across sticky
-notes and texts to myself. Checkmate is one page: open it, type, press Enter.
+notes and texts to myself. Checklist is one page: open it, type, press Enter.
 Your list stays saved in your browser.
 
 ## Features

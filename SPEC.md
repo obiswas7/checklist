@@ -1,4 +1,4 @@
-# SPEC: Checkmate
+# SPEC: Checklist
 
 ## Scope sentence
 
