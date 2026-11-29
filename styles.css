@@ -126,7 +126,9 @@ kbd {
   z-index: 1;
   max-width: 640px;
   margin: 0 auto;
-  padding: 28px 16px 48px;
+  padding-block: 28px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
 }
 .top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 40px; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -0.01em; }
@@ -288,7 +290,7 @@ h1 {
 .seg[data-active="active"] .seg-pill { transform: translateX(100%); }
 .seg[data-active="done"] .seg-pill { transform: translateX(200%); }
 .link-btn { font-size: 13px; color: var(--ink-3); font-weight: 500; padding: 4px 6px; border-radius: 8px; }
-.link-btn:hover { color: var(--danger); background: var(--danger-soft); }
+.link-btn:hover, .link-btn.armed { color: var(--danger); background: var(--danger-soft); }
 
 /* ============ Tasks ============ */
 .list { list-style: none; margin: 0; padding: 6px; }
@@ -396,7 +398,7 @@ h1 {
 .foot kbd { font-size: 10px; padding: 2px 5px; }
 
 .toast {
-  position: fixed; left: 50%; bottom: 24px; z-index: 10;
+  position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); z-index: 10;
   display: flex; align-items: center; gap: 16px;
   max-width: calc(100vw - 32px);
   padding: 10px 10px 10px 18px;
