@@ -2,6 +2,10 @@
 
 **A calm, fast checklist that lives in your browser. No sign-up, no install.**
 
+### ▶ [Open the app](https://obiswas7.github.io/online-web-app/)
+
+Works on phone and desktop. Just open the link; your tasks are saved in your own browser.
+
 ![Checklist screenshot](docs/screenshot.png)
 
 ## Why
@@ -28,7 +32,10 @@ Your list stays saved in your browser.
 
 ## Run it
 
-You only need a web browser.
+**Just want to use it?** Open <https://obiswas7.github.io/online-web-app/>.
+Nothing to install.
+
+**Want to run or change the code yourself?** You only need a web browser.
 
 **Option 1: open the file.** Download or clone the repo, then double-click
 `index.html`.
