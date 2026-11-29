@@ -27,8 +27,31 @@
   let justToggled = null;
   let undo = null; // { task, index, timer }
 
+  // First visit only: a few example tasks that show what the app can do.
+  function starterTasks() {
+    const now = Date.now();
+    const day = (offset) => {
+      const d = new Date();
+      d.setDate(d.getDate() + offset);
+      return S.toDateKey(d);
+    };
+    const list = [
+      S.createTask("Tick this circle to finish a task", { priority: "high", due: day(0), now: now }),
+      S.createTask("Double-click this text to rename it", { priority: "medium", now: now - 1 }),
+      S.createTask("Hover and press the bin to delete (you can undo)", { priority: "low", due: day(1), now: now - 2 }),
+      S.createTask("Press / anywhere to add a new task", { now: now - 3 }),
+      S.createTask("Open Checkmate", { now: now - 4 }),
+    ];
+    return S.toggleTask(list, list[4].id, now);
+  }
+
   function load() {
-    try { return S.parseTasks(localStorage.getItem(KEY) || "[]"); } catch { return []; }
+    try {
+      const saved = localStorage.getItem(KEY);
+      return saved === null ? starterTasks() : S.parseTasks(saved);
+    } catch {
+      return starterTasks();
+    }
   }
   function save() {
     try { localStorage.setItem(KEY, JSON.stringify(tasks)); } catch { /* private mode: keep in memory */ }
@@ -293,9 +316,23 @@
     filter = btn.dataset.filter;
     render();
   });
+  // Two-step confirm on the button itself (no browser dialogs).
+  let clearArmed = null;
+  function disarmClear() {
+    clearTimeout(clearArmed);
+    clearArmed = null;
+    els.clearDone.classList.remove("armed");
+    els.clearDone.textContent = "Clear done";
+  }
   els.clearDone.addEventListener("click", () => {
     const n = S.countTasks(tasks).done;
-    if (n > 1 && !confirm(`Clear ${n} finished tasks? This can't be undone.`)) return;
+    if (n > 1 && !clearArmed) {
+      els.clearDone.classList.add("armed");
+      els.clearDone.textContent = `Clear ${n}? Click again`;
+      clearArmed = setTimeout(disarmClear, 3000);
+      return;
+    }
+    disarmClear();
     commit(S.clearCompleted(tasks));
   });
 
