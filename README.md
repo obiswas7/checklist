@@ -38,8 +38,7 @@ There are two ways to run it. Pick whichever suits you.
 
 Open **<https://obiswas7.github.io/online-web-app/>** on your phone or computer.
 
-You don't need to install anything or make an account. Your tasks are saved in
-the browser you're using, so use the same browser and device to see them again.
+You don't need to install anything or make an account.
 
 ### 2. Download it to your computer
 
@@ -51,35 +50,35 @@ the browser you're using, so use the same browser and device to see them again.
 The app opens in your browser. It works offline after that; only the fonts
 need the internet, and it uses system fonts if they can't load.
 
-### Something not working?
+## Where are my tasks saved?
+
+Your tasks are saved automatically **in the browser you use, on the device you
+use**. They are not stored online, which is why you don't need an account.
+
+- ✅ **They stay saved** when you close the tab, quit the browser, or restart
+  or shut down your computer. Open the app again in the same browser and your
+  list is there.
+- 🔒 **Your list is private.** Nobody else can see it, not even the person who
+  made the app.
+- 📱 **Each browser on each device has its own list.** Your laptop and your
+  phone have separate lists, and so do Chrome and Safari on the same computer.
+  Lists don't sync between them.
+
+Your tasks are lost if:
+
+- You use a **private or incognito window**. The list is deleted when the
+  window closes.
+- You **clear your browsing data** (cookies and site data) for the app.
+- You use **Safari** on an iPhone, iPad, or Mac and don't open the app for
+  about **7 days**. Safari may clear it. To avoid this on iPhone or iPad,
+  tap **Share → Add to Home Screen** and open the app from there.
+
+## Something not working?
 
 | Problem | Fix |
 | --- | --- |
 | The online link shows **404** | The site may still be publishing. Wait 2 minutes and refresh. |
 | My tasks disappeared | Tasks are saved per browser and device. They're gone if you used a private window or cleared your browsing data. |
-
-## How to test it
-
-The tests need [Node.js](https://nodejs.org/) 18 or newer. Run
-`node --version` to check which one you have. There are no packages to
-install.
-
-```bash
-npm test
-```
-
-The tests in `tests/store.test.js` cover the task rules: adding, completing,
-renaming, deleting with undo, filtering, sorting, due dates, and recovering
-from corrupt saved data. GitHub Actions runs them on every push and pull
-request; the results are on the repo's **Actions** tab.
-
-### Manual check
-
-1. Add a task.
-2. Tick it off.
-3. Double-click it and rename it.
-4. Delete it, then press **Undo**.
-5. Reload the page and check that your list is still there.
 
 ## Publish your own copy
 
