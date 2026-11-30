@@ -2,7 +2,7 @@
 
 **A calm, fast checklist that lives in your browser. No sign-up, no install.**
 
-### ▶ [Open the app](https://obiswas7.github.io/online-web-app/)
+### ▶ [Open the app](https://obiswas7.github.io/checklist/)
 
 Works on phone and desktop. Just open the link; your tasks are saved in your own browser.
 
@@ -36,7 +36,7 @@ There are two ways to run it. Pick whichever suits you.
 
 ### 1. Use it online (easiest)
 
-Open **<https://obiswas7.github.io/online-web-app/>** on your phone or computer.
+Open **<https://obiswas7.github.io/checklist/>** on your phone or computer.
 
 You don't need to install anything or make an account.
 
@@ -106,4 +106,4 @@ link at the top of that page.
 - Ideas for later: drag to reorder, export and import as JSON, and an optional
   AI "plan my day" summary through a `MODEL_URL` setting.
 
-Found a bug or a confusing step? Please [open an issue](https://github.com/obiswas7/online-web-app/issues).
+Found a bug or a confusing step? Please [open an issue](https://github.com/obiswas7/checklist/issues).
