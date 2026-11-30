@@ -32,7 +32,7 @@ Your list stays saved in your browser.
 
 ## How to run it
 
-There are three ways to run it. Pick the first one that fits.
+There are two ways to run it. Pick whichever suits you.
 
 ### 1. Use it online (easiest)
 
@@ -41,7 +41,7 @@ Open **<https://obiswas7.github.io/online-web-app/>** on your phone or computer.
 You don't need to install anything or make an account. Your tasks are saved in
 the browser you're using, so use the same browser and device to see them again.
 
-### 2. Run it on your computer without Git
+### 2. Download it to your computer
 
 1. On this repo's GitHub page, click the green **Code** button and choose
    **Download ZIP**.
@@ -51,38 +51,11 @@ the browser you're using, so use the same browser and device to see them again.
 The app opens in your browser. It works offline after that; only the fonts
 need the internet, and it uses system fonts if they can't load.
 
-### 3. Run it from the code (for developers)
-
-You need [Git](https://git-scm.com/downloads) and Python 3, which is
-already installed on macOS and most Linux systems.
-
-1. Clone the repo and go into the folder:
-
-   ```bash
-   git clone https://github.com/obiswas7/online-web-app.git
-   cd online-web-app
-   ```
-
-2. Start a local web server:
-
-   ```bash
-   python3 -m http.server 8000
-   ```
-
-   On Windows, use `python` instead of `python3`.
-
-3. Open <http://localhost:8000> in your browser.
-4. To stop the server, go back to the terminal and press <kbd>Ctrl</kbd>+<kbd>C</kbd>.
-
-You can also skip the server and double-click `index.html`, as in option 2.
-
 ### Something not working?
 
 | Problem | Fix |
 | --- | --- |
 | The online link shows **404** | The site may still be publishing. Wait 2 minutes and refresh. |
-| `python3: command not found` | On Windows, use `python`. Otherwise, install Python 3 from [python.org](https://www.python.org/downloads/). |
-| `Address already in use` | Port 8000 is busy. Run `python3 -m http.server 8080` and open <http://localhost:8080>. |
 | My tasks disappeared | Tasks are saved per browser and device. They're gone if you used a private window or cleared your browsing data. |
 
 ## How to test it

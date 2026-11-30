@@ -2,8 +2,8 @@
 (function () {
   "use strict";
   const S = window.TodoStore;
-  const KEY = "checkmate.tasks.v1";
-  const THEME_KEY = "checkmate.theme";
+  const KEY = "checklist.tasks.v1";
+  const THEME_KEY = "checklist.theme";
   const PRIORITY_LABEL = { none: "Priority", low: "Low", medium: "Medium", high: "High" };
   const NEXT_PRIORITY = { none: "low", low: "medium", medium: "high", high: "none" };
 
