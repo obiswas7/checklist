@@ -30,33 +30,66 @@ Your list stays saved in your browser.
 - **Keyboard friendly**: press <kbd>/</kbd> anywhere to start a new task.
 - Works on phones, respects *reduce motion*, and keeps all data on your device.
 
-## Run it
+## How to run it
 
-**Just want to use it?** Open <https://obiswas7.github.io/online-web-app/>.
-Nothing to install.
+There are three ways to run it. Pick the first one that fits.
 
-**Want to run or change the code yourself?** You only need a web browser.
+### 1. Use it online (easiest)
 
-**Option 1: open the file.** Download or clone the repo, then double-click
-`index.html`.
+Open **<https://obiswas7.github.io/online-web-app/>** on your phone or computer.
 
-**Option 2: run a local server.**
+You don't need to install anything or make an account. Your tasks are saved in
+the browser you're using, so use the same browser and device to see them again.
 
-```bash
-git clone https://github.com/obiswas7/online-web-app.git
-cd online-web-app
-python3 -m http.server 8000
-```
+### 2. Run it on your computer without Git
 
-Then open <http://localhost:8000>.
+1. On this repo's GitHub page, click the green **Code** button and choose
+   **Download ZIP**.
+2. Unzip the downloaded file.
+3. Open the unzipped folder and double-click **`index.html`**.
 
-**Option 3: GitHub Pages.** In the repo, go to *Settings → Pages* and choose
-*Deploy from a branch → `main` / root*. Anyone can then use the app from the
-link GitHub gives you, with nothing to install.
+The app opens in your browser. It works offline after that; only the fonts
+need the internet, and it uses system fonts if they can't load.
 
-## Test it
+### 3. Run it from the code (for developers)
 
-Requires Node 18 or newer. There is nothing to install.
+You need [Git](https://git-scm.com/downloads) and Python 3, which is
+already installed on macOS and most Linux systems.
+
+1. Clone the repo and go into the folder:
+
+   ```bash
+   git clone https://github.com/obiswas7/online-web-app.git
+   cd online-web-app
+   ```
+
+2. Start a local web server:
+
+   ```bash
+   python3 -m http.server 8000
+   ```
+
+   On Windows, use `python` instead of `python3`.
+
+3. Open <http://localhost:8000> in your browser.
+4. To stop the server, go back to the terminal and press <kbd>Ctrl</kbd>+<kbd>C</kbd>.
+
+You can also skip the server and double-click `index.html`, as in option 2.
+
+### Something not working?
+
+| Problem | Fix |
+| --- | --- |
+| The online link shows **404** | The site may still be publishing. Wait 2 minutes and refresh. |
+| `python3: command not found` | On Windows, use `python`. Otherwise, install Python 3 from [python.org](https://www.python.org/downloads/). |
+| `Address already in use` | Port 8000 is busy. Run `python3 -m http.server 8080` and open <http://localhost:8080>. |
+| My tasks disappeared | Tasks are saved per browser and device. They're gone if you used a private window or cleared your browsing data. |
+
+## How to test it
+
+The tests need [Node.js](https://nodejs.org/) 18 or newer. Run
+`node --version` to check which one you have. There are no packages to
+install.
 
 ```bash
 npm test
@@ -64,7 +97,23 @@ npm test
 
 The tests in `tests/store.test.js` cover the task rules: adding, completing,
 renaming, deleting with undo, filtering, sorting, due dates, and recovering
-from corrupt saved data. GitHub Actions runs them on every push and pull request.
+from corrupt saved data. GitHub Actions runs them on every push and pull
+request; the results are on the repo's **Actions** tab.
+
+### Manual check
+
+1. Add a task.
+2. Tick it off.
+3. Double-click it and rename it.
+4. Delete it, then press **Undo**.
+5. Reload the page and check that your list is still there.
+
+## Publish your own copy
+
+Fork this repo, then go to **Settings → Pages**. Set **Source** to
+**Deploy from a branch**, pick the **`main`** branch and the **`/ (root)`**
+folder, and click **Save**. After a minute or two, GitHub shows your copy's
+link at the top of that page.
 
 ## How it's built
 
